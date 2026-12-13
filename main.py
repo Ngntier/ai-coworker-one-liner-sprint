@@ -1,19 +1,14 @@
-"""One line about the colleague who never sleeps, only reboots."""
-
 import os
 from pathlib import Path
 
-STANDUP = (
-    "My AI coworker never calls in sick; it just hallucinates "
-    "through standup and we minute it as 'vision'."
-)
+LINE = "My AI coworker does the work in 4 seconds, then I spend an hour making it look like I suffered for it."
 
 
-# Attendance: perfect. Accuracy: a matter of corporate interpretation.
+# The suffering is artisanal; the delivery is automated.
 def deliver() -> None:
-    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(STANDUP, encoding="utf-8")
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
